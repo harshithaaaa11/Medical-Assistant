@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicine Assistant - Welcome</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(120deg, #e0e7ff 0%, #f8fafc 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+    }
+    .logo-anim {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 24px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: float 2.5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-24px); }
+      100% { transform: translateY(0); }
+    }
+    .main-heading {
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg,#2563eb 0%,#4f8cff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .register-btn {
+      display: block;
+      margin: 0 auto;
+      background: linear-gradient(90deg, #2563eb 0%, #4f8cff 100%);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 48px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px #2563eb22;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 60px;
+      letter-spacing: 0.5px;
+    }
+    .register-btn:hover {
+      background: linear-gradient(90deg, #4f8cff 0%, #2563eb 100%);
+      transform: translateY(-2px) scale(1.03);
+    }
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 1.2s forwards;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-anim fade-in" style="animation-delay:0.2s;">
+    <!-- Animated SVG logo (shield + cross + capsule, similar to dashboard) -->
+    <svg width="110" height="110" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M35 7 Q60 14 60 32 Q60 54 35 63 Q10 54 10 32 Q10 14 35 7 Z" fill="url(#shieldGradient)" stroke="#00bfae" stroke-width="2.2"/>
+      <defs>
+        <linearGradient id="shieldGradient" x1="10" y1="7" x2="60" y2="63" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#e0f7fa"/>
+          <stop offset="1" stop-color="#fffbe6"/>
+        </linearGradient>
+        <linearGradient id="crossGradient" x1="35" y1="18" x2="35" y2="52" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#00bfae"/>
+          <stop offset="1" stop-color="#4f8cff"/>
+        </linearGradient>
+        <linearGradient id="capGradient" x1="22" y1="44" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#f2994a"/>
+          <stop offset="1" stop-color="#fff4e6"/>
+        </linearGradient>
+      </defs>
+      <rect x="31.2" y="18" width="7.6" height="28" rx="3.8" fill="url(#crossGradient)"/>
+      <rect x="18" y="31.2" width="28" height="7.6" rx="3.8" fill="url(#crossGradient)"/>
+      <g>
+        <rect x="22" y="44" width="26" height="12" rx="6" transform="rotate(-22 22 44)" fill="url(#capGradient)" stroke="#fff" stroke-width="2.2"/>
+        <rect x="36" y="48" width="10" height="12" rx="5" transform="rotate(-22 36 48)" fill="#fffbe6"/>
+        <ellipse cx="44" cy="52" rx="4.5" ry="2.2" fill="#fff" opacity="0.7"/>
+      </g>
+      <circle cx="59" cy="17" r="5" fill="#4f8cff" opacity="0.13">
+        <animate attributeName="r" values="5;8;5" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  </div>
+  <div class="main-heading fade-in" style="animation-delay:0.7s;">Medicine Assistant</div>
+  <button class="register-btn fade-in" style="animation-delay:1.2s;" onclick="window.location.href='register.html'">Register</button>
+  <script>
+    // Optional: auto-redirect to register after a delay
+    // setTimeout(() => window.location.href = 'register.html', 6000);
+  </script>
+</body>
+</html>

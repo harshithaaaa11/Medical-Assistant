@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nearby Medical Shops | MedMate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f9ff;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2563eb;
+      margin-bottom: 20px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 450px;
+      border: none;
+      border-radius: 12px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    #error {
+      color: red;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .shop-list {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .shop-card {
+      background: #e0f2fe;
+      padding: 16px;
+      border-left: 6px solid #10b981;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .shop-card h4 {
+      margin: 0;
+      color: #1e293b;
+    }
+
+    .shop-card p {
+      margin: 6px 0;
+      color: #475569;
+    }
+
+    .shop-card a {
+      display: inline-block;
+      margin-top: 10px;
+      background: #10b981;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .shop-card a:hover {
+      background: #059669;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📍 Nearby Medical Shops</h2>
+
+    <!-- Map iframe -->
+    <iframe id="mapFrame" width="100%" height="400" 
+      src="" allowfullscreen="" loading="lazy" style="border-radius: 12px; border: none;">
+    </iframe>
+
+    <!-- JavaScript to load location-based map -->
+    <script>
+      navigator.geolocation.getCurrentPosition(pos => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        document.getElementById('mapFrame').src = 
+          `https://maps.google.com/maps?q=medical+shops+near+${lat},${lng}&z=15&output=embed`;
+      }, err => {
+        alert('Please enable location to view nearby shops.');
+      });
+    </script>
+
+    <!-- List of real nearby medical shops -->
+    <div class="shop-list" style="margin-top: 30px;">
+      <div class="shop-card" style="background:#e0f2fe;padding:16px;margin-bottom:12px;border-radius:12px;">
+        <h4>Sri Medical And Fancy Stores</h4>
+        <p>📍 Tipparla Bazar Road, New Bank Colony, Mangalagiri</p>
+        <p><a href="tel:+919177826249">📞 Call +91 91778 26249</a></p>
+      </div>
+      <div class="shop-card" style="background:#e0f2fe;padding:16px;margin-bottom:12px;border-radius:12px;">
+        <h4>Apollo Pharmacy</h4>
+        <p>📍 Gautam Buddha Road, Opp. Municipal Complex, Mangalagiri</p>
+        <p><a href="tel:+918047192606">📞 Call +91 80471 92606</a></p>
+      </div>
+      <div class="shop-card" style="background:#e0f2fe;padding:16px;margin-bottom:12px;border-radius:12px;">
+        <h4>Bhavani Medicals</h4>
+        <p>📍 Girls High School Road, Kothapet, Mangalagiri</p>
+        <p><a href="tel:+919885626266">📞 Call +91 98856 26266</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+
+</body>
+</html>

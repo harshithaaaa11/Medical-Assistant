@@ -1,0 +1,30 @@
+# Node modules
+node_modules/
+
+# Backend node modules
+backend/node_modules/
+medicine-reminder-backend/node_modules/
+
+# Environment variables
+.env
+backend/.env
+medicine-reminder-backend/.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code settings
+.vscode/
+
+# Build folders
+dist/
+build/
+
+# Temporary files
+*.tmp
+*.temp

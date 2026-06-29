@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dose Completion Calendar</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #fff1eb, #ace0f9);
+      margin: 0;
+      padding: 0;
+    }
+    .calendar-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(59,130,246,0.13);
+      padding: 32px 24px 24px 24px;
+    }
+    h2 {
+      text-align: center;
+      color: #2563eb;
+      margin-bottom: 24px;
+    }
+    .calendar-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 auto;
+    }
+    .calendar-table th, .calendar-table td {
+      width: 40px;
+      height: 40px;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 1.2rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background: #f9fafb;
+      position: relative;
+    }
+    .calendar-table th {
+      background: #e0e7ff;
+      color: #2563eb;
+      font-weight: 700;
+    }
+    .calendar-table td.taken {
+      background: #d1fae5;
+      color: #059669;
+      font-size: 1.4rem;
+    }
+    .calendar-table td.missed {
+      background: #fee2e2;
+      color: #dc2626;
+      font-size: 1.4rem;
+    }
+    .calendar-table td.today {
+      border: 2px solid #2563eb;
+      font-weight: bold;
+    }
+    .legend {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+    .legend span {
+      margin: 0 12px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="calendar-container">
+    <h2>Dose Completion Calendar</h2>
+    <div style="text-align:center;margin-bottom:18px;">
+      <select id="medicineSelect" style="padding:8px 16px;border-radius:8px;font-size:1rem;"></select>
+    </div>
+    <table class="calendar-table" id="doseCalendar"></table>
+    <div class="legend">
+      <span><span style="color:#059669;font-size:1.3rem;">✅</span> Taken</span>
+      <span><span style="color:#dc2626;font-size:1.3rem;">❌</span> Missed</span>
+      <span><span style="border:2px solid #2563eb;padding:2px 6px;border-radius:6px;">Today</span></span>
+    </div>
+    <div style="text-align:center;margin-top:24px;">
+      <a href="dashboard.html" style="background:#2563eb;color:#fff;padding:10px 28px;border-radius:8px;font-size:1.08rem;font-weight:600;text-decoration:none;box-shadow:0 2px 8px #2563eb22;transition:background 0.2s;">← Back to Dashboard</a>
+    </div>
+  </div>
+  <script>
+    // Get all medicines
+    const medicines = JSON.parse(localStorage.getItem('medicines')) || [];
+    const logs = JSON.parse(localStorage.getItem('medicinesTakenLog')) || [];
+    const medSelect = document.getElementById('medicineSelect');
+    const calendar = document.getElementById('doseCalendar');
+    // Populate medicine dropdown
+    medicines.forEach((med, i) => {
+      const opt = document.createElement('option');
+      opt.value = med.name;
+      opt.textContent = med.name;
+      medSelect.appendChild(opt);
+    });
+    function getMonthDays(year, month) {
+      return new Date(year, month + 1, 0).getDate();
+    }
+    function getDoseStatus(medName, dateStr) {
+      // Find log for this medicine and date
+      const log = logs.find(l => l.name === medName && (l.date === dateStr || (l.time && l.time.startsWith(dateStr))));
+      if (log && log.status === 'taken') return 'taken';
+      if (log && log.status === 'missed') return 'missed';
+      return '';
+    }
+    function markDose(medName, dateStr, status) {
+      // Add or update log for this medicine and date
+      let logsArr = JSON.parse(localStorage.getItem('medicinesTakenLog')) || [];
+      let idx = logsArr.findIndex(l => l.name === medName && (l.date === dateStr || (l.time && l.time.startsWith(dateStr))));
+      if (idx !== -1) {
+        logsArr[idx].status = status;
+        logsArr[idx].date = dateStr;
+      } else {
+        logsArr.push({ name: medName, status, date: dateStr });
+      }
+      localStorage.setItem('medicinesTakenLog', JSON.stringify(logsArr));
+      // Update local logs variable and re-render
+      logs.length = 0; logsArr.forEach(l => logs.push(l));
+      renderCalendar();
+    }
+    function renderCalendar() {
+      const medName = medSelect.value;
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const days = getMonthDays(year, month);
+      // Header
+      let html = '<tr>';
+      const daysOfWeek = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      for (let d = 0; d < 7; d++) html += `<th>${daysOfWeek[d]}</th>`;
+      html += '</tr><tr>';
+      // First day offset
+      const firstDay = new Date(year, month, 1).getDay();
+      for (let i = 0; i < firstDay; i++) html += '<td></td>';
+      for (let day = 1; day <= days; day++) {
+        const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+        const status = getDoseStatus(medName, dateStr);
+        let cls = '';
+        let content = '';
+        if (status === 'taken') {
+          cls = 'taken';
+          content = '✅';
+        } else if (status === 'missed') {
+          cls = 'missed';
+          content = '❌';
+        }
+        if (now.getDate() === day) cls += ' today';
+        // Only allow marking for today and past days
+        const cellDate = new Date(year, month, day);
+        const isPastOrToday = cellDate <= now;
+        html += `<td class="${cls}" style="cursor:${isPastOrToday?'pointer':'default'};" onclick="${isPastOrToday?`markDosePrompt('${medName}','${dateStr}')`:''}">${content || day}</td>`;
+        if ((firstDay + day) % 7 === 0) html += '</tr><tr>';
+      }
+      html += '</tr>';
+      calendar.innerHTML = html;
+    }
+    // Expose markDosePrompt globally
+    window.markDosePrompt = function(medName, dateStr) {
+      const status = prompt('Mark dose for ' + medName + ' on ' + dateStr + '\nType "taken" or "missed".');
+      if (!status) return;
+      if (status.toLowerCase() === 'taken' || status.toLowerCase() === 'missed') {
+        markDose(medName, dateStr, status.toLowerCase());
+      } else {
+        alert('Please type "taken" or "missed".');
+      }
+    }
+    medSelect.onchange = renderCalendar;
+    if (medicines.length) {
+      medSelect.value = medicines[0].name;
+      renderCalendar();
+    } else {
+      calendar.innerHTML = '<tr><td>No medicines found.</td></tr>';
+    }
+  </script>
+</body>
+</html>

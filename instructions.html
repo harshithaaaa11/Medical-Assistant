@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>How to Use | Medicine Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="style.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+      margin: 0;
+      padding: 30px 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      text-align: center;
+      color: #4b6cb7;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .feature {
+      margin-bottom: 24px;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .feature::before {
+      content: '✅';
+      position: absolute;
+      left: 0;
+      top: 2px;
+    }
+
+    .feature strong {
+      color: #182848;
+    }
+
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .btn-start {
+      background: linear-gradient(to right, #4b6cb7, #182848);
+      color: white;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-start:hover {
+      background: linear-gradient(to right, #182848, #4b6cb7);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>📘 Welcome to Medicine Assistant</h1>
+
+    <div class="feature">
+      <strong>Medicine Reminders:</strong> Set daily reminders for your medicines. You'll get email alerts and alarms.
+    </div>
+
+    <div class="feature">
+      <strong>Medicine Management:</strong> Easily <strong>add, edit, or delete</strong> your medicine details anytime.
+    </div>
+
+    <div class="feature">
+      <strong>Map + Home Delivery:</strong> When you're out of medicines, use our built-in <strong>location map</strong> to find nearby medical shops. Call directly from the app to order medicines to your home.
+    </div>
+
+    <div class="feature">
+      <strong>Emergency SOS:</strong> Missed your dose? Quickly send an alert email to your emergency contact for help and support.
+    </div>
+
+    <div class="feature">
+      <strong>Photo Scan:</strong> Not sure about a tablet’s name? Upload its photo, and we’ll identify the medicine using our AI scan feature.
+    </div>
+
+    <div class="feature">
+      <strong>CSV Export:</strong> Save and download all your medicine data in a clean spreadsheet format (CSV) with one click.
+    </div>
+
+    <div class="feature">
+      <strong>Alarm & Notifications:</strong> Once you set a time for your medicine, our app will ring to remind you.
+    </div>
+
+    <div class="feature">
+      <strong>Calendar View:</strong> Click on any date in the calendar to see which medicines you’re supposed to take that day.
+    </div>
+
+    <div class="feature">
+      <strong>Dose Calendar & History:</strong> Track how many doses you've taken and see your past medicine history.
+    </div>
+
+    <div class="feature">
+      <strong>Theme Changer:</strong> Choose between pastel themes to make your app look the way you love.
+    </div>
+
+    <div class="footer">
+      <a href="dashboard.html" class="btn-start">🚀 Go to Dashboard</a>
+    </div>
+  </div>
+  <script>
+  // Save flag that instructions were shown
+  localStorage.setItem("seenInstructions", "true");
+</script>
+
+</body>
+</html>

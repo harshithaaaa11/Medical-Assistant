@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🔊 Alarm Sound Test</title>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:50px">
+  <h1>Alarm Sound Test 🔔</h1>
+  <p>Click the button to play the sound:</p>
+  <button onclick="playSound()" style="padding:10px 20px;font-size:18px;">🔊 Play Alarm</button>
+
+  <script>
+    function playSound() {
+      const audio = new Audio("alarm.mp3");
+      audio.play().then(() => {
+        alert("✅ Sound played successfully!");
+      }).catch((err) => {
+        console.error("🔇 Sound failed:", err);
+        alert("Sound blocked! Try refreshing and clicking again.");
+      });
+    }
+  </script>
+</body>
+</html>

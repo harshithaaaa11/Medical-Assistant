@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Dose Histories</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(120deg, #f0fdfa 0%, #e0e7ff 100%);
+      margin: 0;
+      padding: 0;
+    }
+    .dose-history-all-container {
+      max-width: 900px;
+      margin: 60px auto 40px auto;
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: 0 12px 48px rgba(59,130,246,0.13);
+      padding: 48px 40px 32px 40px;
+      min-height: 520px;
+    }
+    .dose-history-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #2563eb;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .dose-history-list {
+      margin-bottom: 24px;
+      width: 100%;
+    }
+    .dose-history-list h3 {
+      color: #059669;
+      font-size: 1.25rem;
+      margin: 18px 0 8px 0;
+    }
+    .dose-history-log {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      max-height: 160px;
+      overflow-y: auto;
+      font-size: 1.05rem;
+    }
+    .back-btn {
+      margin-top: 28px;
+      background: #10b981;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .back-btn:hover {
+      background: #059669;
+    }
+  </style>
+</head>
+<body>
+  <div class="dose-history-all-container">
+    <div class="dose-history-title">All Medicines Dose History</div>
+    <div class="dose-history-list" id="allDoseHistory"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+      <a href="dashboard.html" class="back-btn" style="width:auto;min-width:120px;max-width:220px;padding:10px 24px;font-size:1.05rem;margin-top:0;background:#2563eb;">← Back to Dashboard</a>
+    </div>
+  </div>
+  <script>
+    function renderAllDoseHistories() {
+      let log = [];
+      try {
+        log = JSON.parse(localStorage.getItem('medicinesTakenLog')) || [];
+      } catch { log = []; }
+      let meds = [];
+      try {
+        meds = JSON.parse(localStorage.getItem('medicines')) || [];
+      } catch { meds = []; }
+      if (!log.length) {
+        document.getElementById('allDoseHistory').innerHTML = '<p style="color:#888;font-size:1.1rem;">No dose history found.</p>';
+        return;
+      }
+      // Group by medicine name
+      const medMap = {};
+      log.forEach(e => {
+        if (!medMap[e.name]) medMap[e.name] = [];
+        medMap[e.name].push(e);
+      });
+      let html = '';
+      Object.keys(medMap).forEach(med => {
+        const medObj = meds.find(m => m.name === med);
+        const doseUnit = medObj ? medObj.dose : '';
+        html += `<h3>${med}${doseUnit ? ` <span style='color:#10b981;font-size:1rem;'>(Dose: ${doseUnit})</span>` : ''}</h3><div class='dose-history-log'>`;
+        medMap[med].slice(-10).reverse().forEach(e => {
+          // Determine status and dose/quantity
+          let status = e.status ? e.status.charAt(0).toUpperCase() + e.status.slice(1) : 'Taken';
+          let dose = e.dose || doseUnit || '';
+          // Determine date
+          let date = e.date || (e.time ? e.time.slice(0,10) : '');
+          html += `<div><span style='color:#10b981;font-weight:600;'>${status === 'Taken' ? '✔ Taken' : status === 'Snoozed' ? '⏰ Snoozed' : '❌ Missed'}</span> <b>${dose}</b> on <b>${date}</b></div>`;
+        });
+        html += '</div>';
+      });
+      document.getElementById('allDoseHistory').innerHTML = html;
+    }
+    renderAllDoseHistories();
+  </script>
+</body>
+</html>

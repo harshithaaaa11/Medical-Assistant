@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency SOS | Medicine Reminder</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff7ed;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      padding: 30px;
+    }
+    h2 {
+      text-align: center;
+      color: #dc2626;
+      margin-bottom: 16px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 20px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background: #dc2626;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background: #b91c1c;
+    }
+    ul {
+      background: #f9fafb;
+      padding: 15px;
+      border-radius: 10px;
+      list-style-type: square;
+    }
+    ul li {
+      font-size: 16px;
+      padding: 4px 0;
+      color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🚨 Emergency SOS</h2>
+    <p>Enter your emergency contact email. We'll send them your current medicine list through our secure server.</p>
+    <input type="email" id="emergencyEmail" placeholder="Emergency Contact Email" required />
+    <ul id="medicineList"></ul>
+    <button onclick="sendSOS()">📤 Send Medicine List</button>
+  </div>
+
+  <script>
+    const emailInput = document.getElementById('emergencyEmail');
+    const listContainer = document.getElementById('medicineList');
+    const medicines = JSON.parse(localStorage.getItem('medicines')) || [];
+
+    // Display medicine list
+    if (medicines.length === 0) {
+      listContainer.innerHTML = '<li>No medicines found.</li>';
+    } else {
+      medicines.forEach((med) => {
+        const li = document.createElement('li');
+        li.innerText = `${med.name} - Dose: ${med.dose}, Qty: ${med.quantity}`;
+        listContainer.appendChild(li);
+      });
+    }
+
+    function sendSOS() {
+      const email = emailInput.value.trim();
+      if (!email || !email.includes("@")) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      if (!medicines.length) {
+        alert("No medicines available to send.");
+        return;
+      }
+
+      fetch("http://localhost:3000/send-sos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, medicines })
+      })
+        .then(res => res.json())
+        .then(data => {
+          alert("✅ " + data.message);
+        })
+        .catch(err => {
+          console.error("❌ Error:", err);
+          alert("❌ Failed to send SOS email.");
+        });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Set Alarm | Medicine Reminder</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #fff1eb, #ace0f9);
+      margin: 0;
+      padding: 0;
+    }
+
+    .alarm-container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #111827;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #10b981;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #059669;
+    }
+  </style>
+</head>
+<body>
+  <div class="alarm-container">
+    <h2>⏰ Set Medicine Alarm</h2>
+    <form id="alarmForm">
+      <label for="alarmMedicine">Medicine Name</label>
+      <input type="text" id="alarmMedicine" required />
+
+      <label for="alarmTime">Alarm Time</label>
+      <input type="time" id="alarmTime" required />
+
+      <button type="submit">Save Alarm</button>
+    </form>
+  </div>
+
+  <script>
+    const alarmForm = document.getElementById("alarmForm");
+
+    alarmForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("alarmMedicine").value;
+      const time = document.getElementById("alarmTime").value;
+
+      if (!name || !time) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const alarms = JSON.parse(localStorage.getItem("alarms")) || [];
+      alarms.push({ med: name, time: time, triggered: false });
+
+      localStorage.setItem("alarms", JSON.stringify(alarms));
+      alert("✅ Alarm saved successfully!");
+      window.location.href = "dashboard.html";
+    });
+  </script>
+</body>
+</html>

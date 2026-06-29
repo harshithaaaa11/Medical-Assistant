@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login | Medicine Assistant</title>
+  <style>
+    body {
+      background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-container {
+      background: #fff;
+      padding: 2.5rem 2rem 2rem 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+      min-width: 320px;
+      max-width: 350px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 1.5rem;
+      color: #2d5c88;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      font-size: 2.2rem;
+      color: #2563eb;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 12px #a6c1ee55;
+      font-weight: 800;
+    }
+    h2 {
+      font-size: 1.1rem;
+      color: #10b981;
+      margin-bottom: 1.7rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    input[type="email"], input[type="password"] {
+      padding: 0.75rem 1rem;
+      border: 1px solid #b6c6d6;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #f7fbff;
+      transition: border 0.2s;
+    }
+    input[type="email"]:focus, input[type="password"]:focus {
+      border: 1.5px solid #2d5c88;
+      outline: none;
+      background: #eaf4fb;
+    }
+    button[type="submit"] {
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(79, 172, 254, 0.08);
+      transition: background 0.2s, transform 0.1s;
+    }
+    button[type="submit"]:hover {
+      background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
+      transform: translateY(-2px) scale(1.03);
+    }
+    p {
+      margin-top: 1.5rem;
+      color: #2d5c88;
+      font-size: 1rem;
+    }
+    a {
+      color: #4facfe;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: #2d5c88;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1 style="font-family: 'Poppins', 'Segoe UI', Arial, sans-serif; font-size: 2.2rem; color: #2563eb; letter-spacing: 1.5px; margin-bottom: 0.5rem; text-shadow: 0 2px 12px #a6c1ee55; font-weight: 800;">Medical Assistant</h1>
+    <h2 style="font-size: 1.1rem; color: #10b981; margin-bottom: 1.7rem; font-weight: 600; letter-spacing: 0.5px;">Login to your account</h2>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required /><br />
+      <input type="password" id="loginPassword" placeholder="Password" required /><br />
+      <button type="submit">Login</button>
+    </form>
+    <p>New user? <a href="index.html">Register here</a></p>
+  </div>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      const res = await fetch("http://localhost:3000/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+      // LocalStorage fallback for demo (no backend)
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (!user) {
+        alert("❌ No user found. Please register first.");
+        return;
+      }
+      if (user.email === email && user.password === password) {
+        localStorage.setItem('loggedIn', '1');
+        alert("✅ Logged in!");
+        window.location.href = "instructions.html";
+
+      } else {
+        alert("❌ Invalid email or password");
+      }
+    });
+    // Ensure register link always points to register.html
+    document.querySelector('.login-container a').setAttribute('href', 'register.html');
+  </script>
+</body>
+</html>

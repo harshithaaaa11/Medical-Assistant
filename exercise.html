@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exercise Routine</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #fff0f5, #e0f7fa);
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.3rem;
+      color: #182848;
+      margin-bottom: 30px;
+    }
+
+    .exercise-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      padding: 0 20px;
+    }
+
+    .exercise-card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exercise-card:hover {
+      transform: scale(1.02);
+    }
+
+    .exercise-card img.preview {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .exercise-info {
+      padding: 16px 18px;
+      flex-grow: 1;
+    }
+
+    .exercise-info h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: #4b6cb7;
+    }
+
+    .exercise-info p {
+      color: #333;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .time-set, .upload-image {
+      margin-top: 14px;
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    input[type="time"],
+    input[type="file"] {
+      padding: 10px;
+      width: 100%;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f9fafb;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🏋️‍♀️ Daily Fitness & Yoga</h1>
+
+  <div class="exercise-container">
+
+    <!-- Stretch Routine -->
+    <div class="exercise-card">
+      <img class="preview" id="stretchImg" src="stretch.png" alt="Stretch Routine" />
+      <div class="exercise-info">
+        <h3>Stretch Routine</h3>
+        <p>Relieve tension and increase flexibility. Great for morning or evening sessions.</p>
+
+        <div class="time-set">
+          <label for="stretchTime">⏰ Set Time</label>
+          <input type="time" id="stretchTime" />
+        </div>
+
+        
+      </div>
+    </div>
+
+    <!-- Plank -->
+    <div class="exercise-card">
+      <img class="preview" id="plankImg" src="plank.png" alt="Plank" />
+      <div class="exercise-info">
+        <h3>Plank</h3>
+        <p>Build core strength and balance. Hold for 30–60 seconds.</p>
+
+        <div class="time-set">
+          <label for="plankTime">⏰ Set Time</label>
+          <input type="time" id="plankTime" />
+        </div>
+
+        
+      </div>
+    </div>
+
+    <!-- Morning Yoga -->
+    <div class="exercise-card">
+      <img class="preview" id="yogaImg" src="morning-yoga.png" alt="Morning Yoga" />
+      <div class="exercise-info">
+        <h3>Morning Yoga</h3>
+        <p>Start your day calm and balanced. Improves breathing and flexibility.</p>
+
+        <div class="time-set">
+          <label for="yogaTime">⏰ Set Time</label>
+          <input type="time" id="yogaTime" />
+        </div>
+
+        
+      </div>
+    </div>
+
+    <!-- Jumping Jacks -->
+    <div class="exercise-card">
+      <img class="preview" id="jjImg" src="jumping-jacks.png" alt="Jumping Jacks" />
+      <div class="exercise-info">
+        <h3>Jumping Jacks</h3>
+        <p>Boost heart rate and coordination. Simple full-body warm-up.</p>
+
+        <div class="time-set">
+          <label for="jjTime">⏰ Set Time</label>
+          <input type="time" id="jjTime" />
+        </div>
+
+        
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+  const timeInput = document.getElementById("exerciseTime");
+  const showTime = document.getElementById("showTime");
+  const token = localStorage.getItem("token"); // must be stored on login
+
+  async function loadExerciseTime() {
+    if (!token) return;
+
+    try {
+      const res = await fetch("http://localhost:3000/exercise-time", {
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      });
+
+      const data = await res.json();
+      if (data.time) {
+        timeInput.value = data.time;
+        showTime.textContent = "📌 Your set time: " + data.time;
+      }
+    } catch (err) {
+      console.error("Error loading time", err);
+    }
+  }
+
+  async function saveExerciseTime(time) {
+    if (!token) return;
+
+    try {
+      await fetch("http://localhost:3000/exercise-time", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ time })
+      });
+
+      showTime.textContent = "📌 Your set time: " + time;
+    } catch (err) {
+      console.error("Error saving time", err);
+    }
+  }
+
+  // Load on page
+  window.onload = loadExerciseTime;
+
+  timeInput.addEventListener("change", () => {
+    const selectedTime = timeInput.value;
+    saveExerciseTime(selectedTime);
+  });
+</script>
+
+
+</body>
+</html>

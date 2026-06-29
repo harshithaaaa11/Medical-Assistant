@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Medicine | Medicine Reminder</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #fff1eb, #ace0f9);
+      margin: 0;
+      padding: 0;
+    }
+
+    .add-container {
+      max-width: 600px;
+      margin: 60px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #111827;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      background-color: #10b981;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #059669;
+    }
+  </style>
+</head>
+<body>
+  <div class="add-container">
+    <h2>Add / Update Medicine</h2>
+    <form id="medicineForm">
+      <label for="medName">Medicine Name</label>
+      <input type="text" id="medName" required>
+
+      <label for="dose">Dose</label>
+      <input type="text" id="dose" required>
+
+      <label for="time">Time</label>
+      <input type="time" id="time" required>
+
+      <label for="quantity">Quantity</label>
+      <input type="number" id="quantity" required>
+
+      <label for="start">Start Date</label>
+      <input type="date" id="start" required>
+
+      <label for="end">End Date</label>
+      <input type="date" id="end" required>
+
+      <button type="submit">💾 Save Reminder</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("medicineForm");
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("medName").value;
+        const dose = document.getElementById("dose").value;
+        const time = document.getElementById("time").value;
+        const quantity = document.getElementById("quantity").value;
+        const start = document.getElementById("start").value;
+        const end = document.getElementById("end").value;
+
+        const medicine = { name, dose, time, quantity, start, end };
+
+        const meds = JSON.parse(localStorage.getItem("medicines")) || [];
+        const editIndex = localStorage.getItem("editIndex");
+
+        if (editIndex !== null && !isNaN(editIndex)) {
+          meds[Number(editIndex)] = medicine;
+          localStorage.removeItem("editIndex");
+        } else {
+          meds.push(medicine);
+        }
+
+        localStorage.setItem("medicines", JSON.stringify(meds));
+        alert("✅ Reminder saved!");
+        window.location.href = "dashboard.html";
+      });
+    }
+  </script>
+</body>
+</html>

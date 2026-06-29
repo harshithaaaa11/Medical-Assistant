@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Medicine Photo Scan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f9ff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    h2 {
+      color: #2563eb;
+      margin-bottom: 24px;
+    }
+
+    input[type="file"] {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    img {
+      max-width: 100%;
+      margin-top: 20px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #10b981;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 20px;
+      background: #2563eb;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📸 Scan Medicine by Photo</h2>
+    <input type="file" id="imageInput" accept="image/*" />
+    <img id="preview" src="" alt="Medicine Preview" />
+    <div class="result" id="resultText"></div>
+    <button id="scanButton">🔍 Identify Medicine</button>
+  </div>
+
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const preview = document.getElementById("preview");
+    const resultText = document.getElementById("resultText");
+    const scanButton = document.getElementById("scanButton");
+
+    imageInput.addEventListener("change", function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          preview.src = e.target.result;
+          preview.style.display = "block";
+          resultText.textContent = "";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        preview.style.display = "none";
+        resultText.textContent = "";
+      }
+    });
+
+    scanButton.addEventListener("click", async function () {
+      const file = imageInput.files[0];
+      if (!file) {
+        alert("Please upload a medicine image first.");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("image", file);
+
+      resultText.textContent = "⏳ Scanning with Gemini AI... Please wait.";
+
+      try {
+        const response = await fetch("http://localhost:3000/scan-medicine", {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (data.result) {
+          resultText.textContent = "🧠 Gemini AI Identified: " + data.result;
+        } else {
+          resultText.textContent = "❌ Could not identify the medicine.";
+        }
+      } catch (err) {
+        console.error("Scan error:", err);
+        resultText.textContent = "❌ Scan failed. Please try again.";
+      }
+    });
+  </script>
+</body>
+</html>
